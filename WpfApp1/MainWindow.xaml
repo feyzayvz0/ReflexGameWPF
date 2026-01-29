@@ -1,0 +1,81 @@
+﻿<Window x:Class="ReflexGameWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:gif="https://github.com/XamlAnimatedGif/XamlAnimatedGif"
+        Title="Refleks Oyunu - Ultimate Arena" Height="700" Width="900"
+        WindowState="Maximized"
+        KeyDown="Window_KeyDown" Focusable="True" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Image x:Name="BackgroundImageControl" Stretch="UniformToFill"/>
+
+        <Grid Background="#33000000"/>
+
+        <Grid x:Name="LoginScreen" Visibility="Visible" Panel.ZIndex="2">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300">
+                <TextBlock Text="REFLEKS ARENA" Foreground="Cyan" FontSize="40" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="Black" ShadowDepth="3" BlurRadius="5"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <TextBox x:Name="UsernameBox" Height="40" FontSize="18" VerticalContentAlignment="Center" Padding="5" 
+                         Text="Kullanıcı Adı" Foreground="Gray"
+                         GotFocus="UsernameBox_GotFocus" 
+                         LostFocus="UsernameBox_LostFocus"/>
+
+                <Button Content="OYUNA BAŞLA" Height="50" Margin="0,20" Background="#4CAF50" Foreground="White" FontSize="20" FontWeight="Bold" Click="StartGame_Click"/>
+
+                <Border Background="#99000000" CornerRadius="10" Padding="10" Margin="0,20,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Liderlik Tablosu" Foreground="Yellow" HorizontalAlignment="Center" FontSize="16" Margin="0,0,0,10"/>
+                        <ListBox x:Name="LeaderboardList" Height="100" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="14"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <Grid x:Name="GameScreen" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Background="#66000000" Padding="10" HorizontalAlignment="Stretch">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock x:Name="TxtScore" Text="Skor: 0" Foreground="White" FontSize="18" Margin="10,0"/>
+                    <TextBlock x:Name="TxtLevel" Text="Seviye: 1" Foreground="#FFD700" FontSize="18" Margin="10,0"/>
+                    <TextBlock x:Name="TxtLives" Text="Can: ❤️❤️❤️❤️❤️" Foreground="Red" FontSize="18" Margin="10,0"/>
+                    <TextBlock x:Name="TxtTime" Text="Süre: 30" Foreground="White" FontSize="18" Margin="10,0"/>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid x:Name="ArenaGrid" Width="400" Height="400">
+                    <Path x:Name="ArenaBorder" Stroke="White" StrokeThickness="4" Stretch="Fill" Fill="Transparent"/>
+                    <Canvas x:Name="GameCanvas" Background="Transparent" MouseLeftButtonDown="GameCanvas_MissClick"/>
+                </Grid>
+            </Grid>
+
+            <TextBlock x:Name="MissWarningText" Text="⚠️ DİKKAT! 3 hata = 1 can kaybı!!!" Foreground="Red" FontSize="30" FontWeight="Bold" 
+                       HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Margin="0,10,0,0" 
+                       Visibility="Collapsed" IsHitTestVisible="False">
+                <TextBlock.Effect>
+                    <DropShadowEffect Color="Black" ShadowDepth="0" BlurRadius="10"/>
+                </TextBlock.Effect>
+            </TextBlock>
+        </Grid>
+
+        <Grid x:Name="GameOverScreen" Visibility="Collapsed" Panel.ZIndex="3" Background="#99000000">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="OYUN BİTTİ!" Foreground="MediumPurple" FontSize="48" FontWeight="Bold" HorizontalAlignment="Center">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="Black" ShadowDepth="5"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                <TextBlock x:Name="FinalScoreText" Text="Skor: 0" Foreground="White" FontSize="24" HorizontalAlignment="Center" Margin="0,20"/>
+                <Button Content="ANA MENÜ" Width="200" Height="50" Background="#2196F3" Foreground="White" FontSize="18" Click="ReturnMenu_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

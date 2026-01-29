@@ -1,0 +1,6 @@
+.vs/
+WpfApp1/bin/
+WpfApp1/obj/
+*.exe
+*.dll
+*.pdb
